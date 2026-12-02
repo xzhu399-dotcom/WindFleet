@@ -1,0 +1,441 @@
+{
+  "label": "Held-out evaluation (fresh test fields 100-129)",
+  "seed": 100,
+  "flights": 8,
+  "fields": 30,
+  "beta": 0.5,
+  "airspeed": 12.0,
+  "spacing": 80.0,
+  "explore_k": 3,
+  "change_k": 2,
+  "change_new_sites": 20,
+  "ppo_last": {
+    "method": "ppo",
+    "flight": 8,
+    "status": "complete",
+    "prior_readings": 140,
+    "prior_sites": 22,
+    "predicted_s": null,
+    "actual_s": 118.97967415024374,
+    "oracle_s": 100.68166564866834,
+    "excess_s": 18.298008501575396,
+    "charged_s": 118.97967415024374,
+    "rmse": null,
+    "path": [
+      34,
+      51,
+      69,
+      86,
+      87,
+      88,
+      89,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      132,
+      133,
+      151,
+      152
+    ],
+    "edges": 19
+  },
+  "greedy_last": {
+    "method": "greedy",
+    "flight": 8,
+    "status": "complete",
+    "prior_readings": 140,
+    "prior_sites": 45,
+    "predicted_s": 101.06411990601549,
+    "actual_s": 100.68166564866834,
+    "oracle_s": 100.68166564866834,
+    "excess_s": 0.0,
+    "charged_s": 100.68166564866834,
+    "rmse": 1.5599646458404663,
+    "path": [
+      34,
+      51,
+      69,
+      86,
+      104,
+      105,
+      106,
+      107,
+      124,
+      125,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152
+    ],
+    "edges": 19
+  },
+  "optimistic_last": {
+    "method": "optimistic",
+    "flight": 8,
+    "status": "complete",
+    "prior_readings": 140,
+    "prior_sites": 46,
+    "predicted_s": 101.12231020961654,
+    "actual_s": 100.68166564866834,
+    "oracle_s": 100.68166564866834,
+    "excess_s": 0.0,
+    "charged_s": 100.68166564866834,
+    "rmse": 1.496534261555242,
+    "path": [
+      34,
+      51,
+      69,
+      86,
+      104,
+      105,
+      106,
+      107,
+      124,
+      125,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152
+    ],
+    "edges": 19
+  },
+  "fleet": {
+    "independent": {
+      "mean_fleet_s": 1134.1821148396207,
+      "mean_fleet_excess_s": 154.3342293321013,
+      "complete_fields": 30,
+      "total_fields": 30,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_flight_s": 141.7727643549526,
+      "rmse": 4.645073506932657
+    },
+    "greedy": {
+      "mean_fleet_s": 1013.5279559972508,
+      "mean_fleet_excess_s": 33.68007048973134,
+      "complete_fields": 30,
+      "total_fields": 30,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_flight_s": 126.69099449965637,
+      "rmse": 2.073719317699456
+    },
+    "optimistic": {
+      "mean_fleet_s": 1015.707609972614,
+      "mean_fleet_excess_s": 35.85972446509444,
+      "complete_fields": 30,
+      "total_fields": 30,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_flight_s": 126.96345124657677,
+      "rmse": 1.7956900768463775
+    },
+    "agnostic": {
+      "mean_fleet_s": 1134.1821148396207,
+      "mean_fleet_excess_s": 154.3342293321013,
+      "complete_fields": 30,
+      "total_fields": 30,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_flight_s": 141.7727643549526,
+      "rmse": 4.645073506932657
+    },
+    "ground": {
+      "mean_fleet_s": 1060.1126108538451,
+      "mean_fleet_excess_s": 80.26472534632555,
+      "complete_fields": 30,
+      "total_fields": 30,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_flight_s": 132.5140763567306,
+      "rmse": 3.6098812924900985
+    },
+    "idw": {
+      "mean_fleet_s": 1027.013859262918,
+      "mean_fleet_excess_s": 47.16597375539853,
+      "complete_fields": 30,
+      "total_fields": 30,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_flight_s": 128.37673240786478,
+      "rmse": 2.999065700417889
+    },
+    "ppo": {
+      "mean_fleet_s": 1090.9148342355059,
+      "mean_fleet_excess_s": 111.06694872798627,
+      "complete_fields": 30,
+      "total_fields": 30,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_flight_s": 136.36435427943823,
+      "rmse": null
+    },
+    "oracle": {
+      "mean_fleet_s": 979.8478855075193,
+      "mean_fleet_excess_s": 0.0,
+      "complete_fields": 30,
+      "total_fields": 30,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_flight_s": 122.48098568843994,
+      "rmse": 0.0
+    }
+  },
+  "cmp": {
+    "independent->greedy": {
+      "baseline": "independent",
+      "contender": "greedy",
+      "paired_fields": 30.0,
+      "mean_seconds_saved_per_fleet": 120.65415884237001,
+      "ci95_low_s": 76.65492932805856,
+      "ci95_high_s": 171.08930310277313,
+      "t95_low_s": 70.65340638608691,
+      "t95_high_s": 170.6549112986531,
+      "contender_wins": 26.0,
+      "ties": 3.0,
+      "joint_complete_fields": 30.0,
+      "joint_complete_mean_saved_s": 120.65415884237001,
+      "role": "primary"
+    },
+    "greedy->optimistic": {
+      "baseline": "greedy",
+      "contender": "optimistic",
+      "paired_fields": 30.0,
+      "mean_seconds_saved_per_fleet": -2.1796539753630935,
+      "ci95_low_s": -6.685752674357033,
+      "ci95_high_s": 2.3769738631105986,
+      "t95_low_s": -6.997816949787348,
+      "t95_high_s": 2.6385089990611608,
+      "contender_wins": 9.0,
+      "ties": 2.0,
+      "joint_complete_fields": 30.0,
+      "joint_complete_mean_saved_s": -2.1796539753630935,
+      "role": "primary"
+    },
+    "ppo->greedy": {
+      "baseline": "ppo",
+      "contender": "greedy",
+      "paired_fields": 30.0,
+      "mean_seconds_saved_per_fleet": 77.38687823825491,
+      "ci95_low_s": 56.84432350850329,
+      "ci95_high_s": 99.85085753671908,
+      "t95_low_s": 54.619088624918405,
+      "t95_high_s": 100.15466785159141,
+      "contender_wins": 27.0,
+      "ties": 0.0,
+      "joint_complete_fields": 30.0,
+      "joint_complete_mean_saved_s": 77.38687823825491,
+      "role": "secondary"
+    },
+    "idw->greedy": {
+      "baseline": "idw",
+      "contender": "greedy",
+      "paired_fields": 30.0,
+      "mean_seconds_saved_per_fleet": 13.485903265667188,
+      "ci95_low_s": 4.7502680914456885,
+      "ci95_high_s": 24.174516506909324,
+      "t95_low_s": 3.1174982629265244,
+      "t95_high_s": 23.854308268407852,
+      "contender_wins": 21.0,
+      "ties": 3.0,
+      "joint_complete_fields": 30.0,
+      "joint_complete_mean_saved_s": 13.485903265667188,
+      "role": "secondary"
+    },
+    "ground->greedy": {
+      "baseline": "ground",
+      "contender": "greedy",
+      "paired_fields": 30.0,
+      "mean_seconds_saved_per_fleet": 46.5846548565942,
+      "ci95_low_s": 19.276877784336882,
+      "ci95_high_s": 77.26373160939954,
+      "t95_low_s": 15.159768138886172,
+      "t95_high_s": 78.00954157430223,
+      "contender_wins": 19.0,
+      "ties": 2.0,
+      "joint_complete_fields": 30.0,
+      "joint_complete_mean_saved_s": 46.5846548565942,
+      "role": "secondary"
+    },
+    "ppo->optimistic": {
+      "baseline": "ppo",
+      "contender": "optimistic",
+      "paired_fields": 30.0,
+      "mean_seconds_saved_per_fleet": 75.20722426289181,
+      "ci95_low_s": 56.11297908505115,
+      "ci95_high_s": 95.40998303324709,
+      "t95_low_s": 54.42286195825736,
+      "t95_high_s": 95.99158656752627,
+      "contender_wins": 27.0,
+      "ties": 0.0,
+      "joint_complete_fields": 30.0,
+      "joint_complete_mean_saved_s": 75.20722426289181,
+      "role": "secondary"
+    }
+  },
+  "sources": [
+    {
+      "fact": "greedy flight 1",
+      "file": "flights.csv",
+      "data_row": 9
+    },
+    {
+      "fact": "greedy flight 2",
+      "file": "flights.csv",
+      "data_row": 10
+    },
+    {
+      "fact": "greedy flight 3",
+      "file": "flights.csv",
+      "data_row": 11
+    },
+    {
+      "fact": "greedy flight 4",
+      "file": "flights.csv",
+      "data_row": 12
+    },
+    {
+      "fact": "greedy flight 5",
+      "file": "flights.csv",
+      "data_row": 13
+    },
+    {
+      "fact": "greedy flight 6",
+      "file": "flights.csv",
+      "data_row": 14
+    },
+    {
+      "fact": "greedy flight 7",
+      "file": "flights.csv",
+      "data_row": 15
+    },
+    {
+      "fact": "greedy flight 8",
+      "file": "flights.csv",
+      "data_row": 16
+    },
+    {
+      "fact": "optimistic flight 1",
+      "file": "flights.csv",
+      "data_row": 17
+    },
+    {
+      "fact": "optimistic flight 2",
+      "file": "flights.csv",
+      "data_row": 18
+    },
+    {
+      "fact": "optimistic flight 3",
+      "file": "flights.csv",
+      "data_row": 19
+    },
+    {
+      "fact": "optimistic flight 4",
+      "file": "flights.csv",
+      "data_row": 20
+    },
+    {
+      "fact": "optimistic flight 5",
+      "file": "flights.csv",
+      "data_row": 21
+    },
+    {
+      "fact": "optimistic flight 6",
+      "file": "flights.csv",
+      "data_row": 22
+    },
+    {
+      "fact": "optimistic flight 7",
+      "file": "flights.csv",
+      "data_row": 23
+    },
+    {
+      "fact": "optimistic flight 8",
+      "file": "flights.csv",
+      "data_row": 24
+    },
+    {
+      "fact": "ppo flight 8",
+      "file": "flights.csv",
+      "data_row": 56
+    },
+    {
+      "fact": "independent -> greedy",
+      "file": "paired_comparisons.csv",
+      "data_row": 1
+    },
+    {
+      "fact": "greedy -> optimistic",
+      "file": "paired_comparisons.csv",
+      "data_row": 2
+    },
+    {
+      "fact": "ppo -> greedy",
+      "file": "paired_comparisons.csv",
+      "data_row": 3
+    },
+    {
+      "fact": "idw -> greedy",
+      "file": "paired_comparisons.csv",
+      "data_row": 4
+    },
+    {
+      "fact": "ground -> greedy",
+      "file": "paired_comparisons.csv",
+      "data_row": 5
+    },
+    {
+      "fact": "ppo -> optimistic",
+      "file": "paired_comparisons.csv",
+      "data_row": 6
+    }
+  ],
+  "rmse_gap": {
+    "mean_mps": 0.2780292408530788,
+    "optimistic_lower_fields": 23,
+    "fields": 30,
+    "ci95": [
+      0.14601143573970235,
+      0.4256858897546904
+    ],
+    "source": "flights.csv, preflight_rmse_mps at the last flight, greedy minus optimistic"
+  },
+  "replay_sharing_gain": {
+    "seconds": 545.3846785638689,
+    "rank": 1,
+    "fields": 30
+  },
+  "distinct_sites_last": {
+    "greedy": 45,
+    "optimistic": 46
+  },
+  "run_dir": "outputs\\final_v1",
+  "ppo_train_fields": 9600,
+  "ppo_ckpt_fields": 7200
+}

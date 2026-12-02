@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind-aware flight planning</title>
+<style>
+* {box-sizing:border-box} [hidden]{display:none !important}
+body{margin:0;background:#f2f5f3;color:#183643;font:16px/1.45 Inter,"Segoe UI",Arial,sans-serif}
+main{max-width:1350px;margin:auto;padding:20px clamp(16px,3.3vw,48px) 24px}
+header{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,2.6vw,38px);line-height:1.15;letter-spacing:-.035em}
+#context{color:#526970;margin-top:5px}
+nav,.controls,.transport,.legend{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #96a9ac;border-radius:7px;
+  padding:7px 11px;cursor:pointer}button:hover,select:hover{border-color:#16756c}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d38241;outline-offset:2px}
+button[aria-pressed="true"]{color:#fff;background:#174c4c;border-color:#174c4c}
+button:disabled{opacity:.4;cursor:default}.controls{justify-content:space-between;margin-bottom:12px}
+.control-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}label{font-weight:600}
+#flight{width:clamp(65px,12vw,180px);accent-color:#146d64}#counter{font-variant-numeric:tabular-nums}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:13px}.card,.resultcard{background:white;border:1px solid #d2ddda;border-radius:11px}
+.card{padding:12px 12px 6px;min-width:0}.card h2,.resultcard h2{font-size:clamp(16px,1.4vw,21px);letter-spacing:-.02em}
+.card h2{margin-left:4px}.card img{width:100%;height:auto;display:block;aspect-ratio:6/3.35;object-fit:contain}
+.legend{font-size:14px;color:#465e64;margin:9px 2px 13px;gap:16px}.line{display:inline-block;width:22px;border-top:3px solid #a63255;vertical-align:middle}
+.dot{display:inline-block;width:9px;height:9px;background:#fff;border:1.5px solid #183643;border-radius:100%}
+.dash{display:inline-block;width:22px;border-top:2px dashed #183643;vertical-align:middle}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#e4eeea;padding:8px 12px;border-radius:7px}
+.metric span{display:block;font-size:14px;color:#415c60}.metric strong{font-size:clamp(18px,2vw,27px);font-variant-numeric:tabular-nums}
+#statsMeta,.explain{color:#4c636a;margin-top:8px;font-size:14px}
+.resultcard{padding:12px 18px}.resultgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;align-items:start}
+.curves{display:block;width:100%;height:auto;margin:4px 0 11px}.resultcard h2{margin:0 0 6px}
+table{font-size:14px;width:100%;border-collapse:collapse}th,td{padding:6px 4px;border-bottom:1px solid #dfe7e5}
+th{text-align:left;color:#4c636a;font-size:13px}td:not(:first-child),th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.contrasts{margin:4px 0 9px;padding-left:20px}h2.sub{font-size:15px;margin-top:6px;color:#4c636a}.contrasts li{margin:5px 0}.foot{font-size:14px;color:#50676e;margin-top:9px}
+@media(max-width:870px){.resultgrid{grid-template-columns:1fr}header{align-items:flex-start}.card{padding:8px 5px}.legend{gap:10px}}
+@media(max-width:620px){main{padding:12px}header{display:block}nav{margin-top:8px}.maps{grid-template-columns:1fr}
+ .metrics{grid-template-columns:1fr 1fr}.controls{gap:9px}.resultcard{padding:10px}.transport button{padding:7px 9px}}
+@media print{.controls,nav{display:none}body{background:#fff}main{max-width:none;padding:0}}
+</style>
+</head>
+<body><main>
+<header><div><h1>Wind-aware flight planning</h1><p id="context"></p></div><nav aria-label="Views">
+<button id="showFlights" aria-pressed="true">Flight replay</button>
+<button id="showResults" aria-pressed="false">Fleet results</button></nav></header>
+<section id="flightsPanel" aria-label="Recorded flights">
+ <div class="controls">
+  <div class="control-group"><label for="method">Planner</label>
+   <select id="method"></select></div>
+  <div class="transport"><button id="prev" aria-label="Previous flight">&#8592;</button>
+   <label for="flight" id="counter">Flight</label><input type="range" min="1" value="1" id="flight">
+   <button id="next" aria-label="Next flight">&#8594;</button><button id="play">Play fleet</button></div>
+  <button id="reveal" aria-pressed="false">Reveal true wind</button>
+ </div>
+ <div class="maps">
+  <article class="card"><h2 id="leftTitle">Wind estimate before takeoff</h2><img id="mean" alt="Estimated eastward wind, wind vectors, planned route and earlier measurement sites"></article>
+  <article class="card"><h2 id="rightTitle">Uncertainty before takeoff</h2><img id="right" alt="Wind uncertainty at each node"></article>
+ </div>
+ <div class="legend"><span><i class="line"></i> Selected route</span><span><i class="dot"></i> Earlier measurement site</span>
+ <span id="oracleKey" hidden><i class="dash"></i> Oracle route</span><span>S = start &nbsp; G = goal</span></div>
+ <div class="metrics" aria-live="polite">
+  <div class="metric"><span>Takeoff: readings available</span><strong id="observations"></strong></div>
+  <div class="metric"><span>Takeoff: predicted time</span><strong id="predicted"></strong></div>
+  <div class="metric"><span>Simulator score: actual time</span><strong id="actual"></strong></div>
+  <div class="metric"><span>Simulator score: excess over oracle</span><strong id="excess"></strong></div>
+ </div><p id="statsMeta"></p>
+</section>
+<section id="resultsPanel" hidden aria-label="Paired fleet results">
+ <div class="resultgrid"><article class="resultcard"><h2 id="curveTitle">Flight times across fields</h2>
+ <img class="curves" id="curve" alt="Actual time per flight and cumulative excess over the oracle, averaged across fields">
+ <h2>Seconds saved per fleet</h2><ul class="contrasts" id="differences"></ul>
+ <h2 class="sub">Secondary comparisons</h2><ul class="contrasts" id="secondary"></ul>
+ <p class="explain">Positive values favor the second method. Brackets give the paired 95% bootstrap interval over wind fields; the paired-t interval is in the CSV. Flights in the same field share a measurement history, so the field is the unit.</p>
+ </article><article class="resultcard"><h2>Same start, goal and wind</h2><table><thead><tr>
+ <th>Method</th><th>Fleet time<br>(s)</th><th>Excess<br>(s)</th><th>Last RMSE<br>(m/s)</th><th>Complete<br>fleets</th></tr></thead><tbody id="rankings"></tbody></table>
+ <p class="foot" id="coverage"></p>
+ <p class="foot">The independent and wind-agnostic routes coincide under the empty prior and preflight-only planning. <span id="pendingNote"></span></p>
+ <p class="foot" id="notes"></p>
+ </article></div>
+</section>
+</main>
+<script type="application/json" id="bundle">__WIND_DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("bundle").textContent);
+const el = id => document.getElementById(id);
+let revealed = false;
+let timer = null;
+const one = v => v === null || v === undefined ? "—" : v.toFixed(1);
+const two = v => v === null || v === undefined ? "N/A" : v.toFixed(2);
+for (const key of Object.keys(data.frames)) {
+  const opt = document.createElement("option"); opt.value = key; opt.textContent = data.labels[key]; el("method").appendChild(opt);
+}
+const seconds = v => v === null || v === undefined ? "—" : one(v) + " s";
+el("context").textContent = data.label + " · Field " + data.seed + " in replay · " + data.flights + " flights per fleet · β = " + data.beta;
+el("flight").max = data.flights;
+function refresh() {
+  const k = Number(el("flight").value);
+  const frame = data.frames[el("method").value][k - 1];
+  el("counter").textContent = "Flight " + k + " / " + data.flights;
+  el("prev").disabled = k === 1;
+  el("next").disabled = k === data.flights;
+  el("mean").src = data.images[frame.estimate];
+  el("right").src = data.images[revealed ? frame.truth : frame.uncertainty];
+  el("rightTitle").textContent = revealed ? "True wind used for scoring" : (frame.has_sd ? "Uncertainty before takeoff" : "Uncertainty: not produced by this method");
+  el("leftTitle").textContent = frame.has_estimate ? "Wind estimate before takeoff" : "Raw readings before takeoff (no wind map)";
+  el("right").alt = revealed ? "True wind with the realized path and same-graph oracle route" : "Posterior wind uncertainty before takeoff";
+  el("reveal").textContent = revealed ? "Show uncertainty" : "Reveal true wind";
+  el("reveal").setAttribute("aria-pressed", String(revealed));
+  el("oracleKey").hidden = !revealed;
+  el("observations").textContent = frame.prior_n;
+  const ok = frame.status === "complete";
+  el("predicted").textContent = frame.has_estimate ? seconds(frame.predicted_s) : "N/A";
+  el("actual").textContent = ok ? seconds(frame.actual_s) : "Did not arrive";
+  el("excess").textContent = ok ? seconds(frame.excess_s) : "Charged " + seconds(frame.charged_s);
+  el("statsMeta").textContent = "At takeoff: " + frame.visited + " distinct sampled sites; committed route of " + frame.edges +
+    " edges. Simulator scores (use the hidden wind): status " + frame.status + ", preflight whole-grid vector RMSE " +
+    (frame.has_estimate ? two(frame.rmse) + " m/s" : "N/A (no wind estimate)") + ", same-field oracle " + one(data.oracle) + " s.";
+}
+function stop() {if (timer !== null) clearInterval(timer); timer = null; el("play").textContent = "Play fleet";}
+function go(k) {el("flight").value = Math.min(data.flights, Math.max(1, k)); refresh();}
+function switchView(results) {
+  stop(); el("resultsPanel").hidden = !results; el("flightsPanel").hidden = results;
+  el("showResults").setAttribute("aria-pressed", String(results)); el("showFlights").setAttribute("aria-pressed", String(!results));
+}
+el("method").addEventListener("change", () => {stop(); refresh();});
+el("flight").addEventListener("input", () => {stop(); refresh();});
+el("prev").addEventListener("click", () => {stop(); go(Number(el("flight").value) - 1);});
+el("next").addEventListener("click", () => {stop(); go(Number(el("flight").value) + 1);});
+el("reveal").addEventListener("click", () => {revealed = !revealed; refresh();});
+el("play").addEventListener("click", () => {
+  if (timer !== null) {stop(); return;}
+  if (Number(el("flight").value) === data.flights) go(1);
+  el("play").textContent = "Pause";
+  timer = setInterval(() => {
+    go(Number(el("flight").value) + 1);
+    if (Number(el("flight").value) === data.flights) stop();
+  }, 1500);
+});
+el("showResults").addEventListener("click", () => switchView(true));
+el("showFlights").addEventListener("click", () => switchView(false));
+el("curve").src = data.curve;
+el("curveTitle").textContent = "Mean across " + data.fieldCount + " wind fields";
+for (const entry of data.summary) {
+  const row = el("rankings").insertRow();
+  for (const val of [data.labels[entry.method], one(entry.mean_fleet_s), one(entry.mean_fleet_excess_s), two(entry.mean_last_preflight_rmse_mps),
+                     entry.complete_fields + "/" + entry.total_fields]) {
+    row.insertCell().textContent = val;
+  }
+}
+for (const comp of data.comparisons) {
+  const item = document.createElement("li");
+  const interval = comp.ci95_low_s === null ? "interval unavailable" :
+    "95% interval [" + one(comp.ci95_low_s) + ", " + one(comp.ci95_high_s) + "] s";
+  item.textContent = data.labels[comp.baseline] + " → " + data.labels[comp.contender] + "  " +
+    one(comp.mean_seconds_saved_per_fleet) + " s (" + interval + ", " + comp.paired_fields + " paired fields).";
+  el(comp.role === "secondary" ? "secondary" : "differences").appendChild(item);
+}
+const failed = data.summary.reduce((count, entry) => count + entry.failures, 0);
+el("coverage").textContent = data.fieldCount + " fields × " + data.flights + " flights per method. Recorded failed flights across all methods = " +
+  failed + ". Fleet means use every field; any failed flight is charged its flown time + true time-to-go + 100 s. RMSE is the vector error before the final flight.";
+el("pendingNote").textContent = data.pending.length ? data.pending.join(", ") + " is pending in this run." : "All five proposed baselines are included; PPO has no wind map, so its RMSE is N/A.";
+el("notes").textContent = data.notes.results || "";
+// Deep links for rehearsal and recovery, e.g. demo.html#method=optimistic&flight=2&reveal=1 or #view=results
+const hash = new URLSearchParams(location.hash.slice(1));
+if (hash.has("method") && data.frames[hash.get("method")]) el("method").value = hash.get("method");
+if (hash.has("flight")) el("flight").value = Math.min(data.flights, Math.max(1, Number(hash.get("flight")) || 1));
+revealed = hash.get("reveal") === "1";
+refresh();
+if (hash.get("view") === "results") switchView(true);
+</script></body></html>

@@ -1,0 +1,212 @@
+{
+  "selected_checkpoint": {
+    "iteration": 225,
+    "checkpoint": "ckpt_0225.pt",
+    "complete_fields": 32,
+    "failures": 0,
+    "timeouts": 0,
+    "flights_with_loops": 0,
+    "mean_fleet_s": 1132.3234749649987,
+    "mean_flight_s": 141.54043437062484
+  },
+  "selection_rule": "lowest mean recovery-charged fleet time over all validation fields (same accounting as the evaluation)",
+  "train_seeds": [
+    1000,
+    10599
+  ],
+  "validation_seeds": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531
+  ],
+  "iterations": 300,
+  "envs_per_iteration": 32,
+  "flights": 8,
+  "transitions": 1657550,
+  "wall_seconds": 232.7041618824005,
+  "max_steps": 60,
+  "hyperparameters": {
+    "lr": 0.0003,
+    "lr_schedule": "linear to 0",
+    "epochs": 4,
+    "minibatch": 1024,
+    "clip": 0.2,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "entropy": "0.01 linear to 0",
+    "value_coef": 0.5,
+    "hidden": [
+      256,
+      256
+    ],
+    "torch_seed": 0
+  },
+  "settings": {
+    "cols": 17,
+    "rows": 11,
+    "spacing_m": 80.0,
+    "airspeed_mps": 12.0,
+    "lengthscale_m": 220.0,
+    "wind_sd_mps": 3.4,
+    "noise_sd_mps": 0.6,
+    "max_wind_fraction": 0.9,
+    "edge_samples": 5,
+    "beta": 1.0
+  },
+  "checkpoints": [
+    {
+      "iteration": 25,
+      "checkpoint": "ckpt_0025.pt",
+      "complete_fields": 32,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_fleet_s": 1331.3426904105506,
+      "mean_flight_s": 166.41783630131883
+    },
+    {
+      "iteration": 50,
+      "checkpoint": "ckpt_0050.pt",
+      "complete_fields": 11,
+      "failures": 143,
+      "timeouts": 143,
+      "flights_with_loops": 143,
+      "mean_fleet_s": 3114.252510323732,
+      "mean_flight_s": 160.3587364486211
+    },
+    {
+      "iteration": 75,
+      "checkpoint": "ckpt_0075.pt",
+      "complete_fields": 31,
+      "failures": 7,
+      "timeouts": 7,
+      "flights_with_loops": 7,
+      "mean_fleet_s": 1465.165663608782,
+      "mean_flight_s": 172.16602256520932
+    },
+    {
+      "iteration": 100,
+      "checkpoint": "ckpt_0100.pt",
+      "complete_fields": 32,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_fleet_s": 1291.1523572460567,
+      "mean_flight_s": 161.39404465575706
+    },
+    {
+      "iteration": 125,
+      "checkpoint": "ckpt_0125.pt",
+      "complete_fields": 32,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_fleet_s": 1167.4275525357139,
+      "mean_flight_s": 145.92844406696423
+    },
+    {
+      "iteration": 150,
+      "checkpoint": "ckpt_0150.pt",
+      "complete_fields": 32,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_fleet_s": 1150.8815861733408,
+      "mean_flight_s": 143.8601982716676
+    },
+    {
+      "iteration": 175,
+      "checkpoint": "ckpt_0175.pt",
+      "complete_fields": 32,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_fleet_s": 1151.2656696974477,
+      "mean_flight_s": 143.908208712181
+    },
+    {
+      "iteration": 200,
+      "checkpoint": "ckpt_0200.pt",
+      "complete_fields": 32,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_fleet_s": 1155.3739942846669,
+      "mean_flight_s": 144.42174928558336
+    },
+    {
+      "iteration": 225,
+      "checkpoint": "ckpt_0225.pt",
+      "complete_fields": 32,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_fleet_s": 1132.3234749649987,
+      "mean_flight_s": 141.54043437062484
+    },
+    {
+      "iteration": 250,
+      "checkpoint": "ckpt_0250.pt",
+      "complete_fields": 32,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_fleet_s": 1142.6889745834865,
+      "mean_flight_s": 142.83612182293584
+    },
+    {
+      "iteration": 275,
+      "checkpoint": "ckpt_0275.pt",
+      "complete_fields": 32,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_fleet_s": 1139.5184377917906,
+      "mean_flight_s": 142.43980472397382
+    },
+    {
+      "iteration": 300,
+      "checkpoint": "ckpt_0300.pt",
+      "complete_fields": 32,
+      "failures": 0,
+      "timeouts": 0,
+      "flights_with_loops": 0,
+      "mean_fleet_s": 1134.314647335957,
+      "mean_flight_s": 141.7893309169946
+    }
+  ],
+  "versions": {
+    "python": "3.11.4",
+    "torch": "2.6.0+cpu",
+    "numpy": "2.3.5"
+  }
+}

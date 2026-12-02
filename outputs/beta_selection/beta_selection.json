@@ -1,0 +1,62 @@
+{
+  "rule": "Rule: among BETAS, choose the lowest mean uncertainty-aware fleet time over development",
+  "dev_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "betas": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "selected_beta": 0.5,
+  "records": [
+    {
+      "beta": 0.0,
+      "optimistic_mean_fleet_s": 1033.3131214980826,
+      "greedy_mean_fleet_s": 1033.3131214980826,
+      "saved_vs_greedy_s": 0.0,
+      "ci95_low_s": 0.0,
+      "ci95_high_s": 0.0,
+      "optimistic_last_rmse_mps": 1.9368230806819724,
+      "routes_identical_to_greedy": true
+    },
+    {
+      "beta": 0.5,
+      "optimistic_mean_fleet_s": 1025.7160214003663,
+      "greedy_mean_fleet_s": 1033.3131214980826,
+      "saved_vs_greedy_s": 7.597100097716279,
+      "ci95_low_s": -3.9392336030036375,
+      "ci95_high_s": 23.597728850672354,
+      "optimistic_last_rmse_mps": 1.745406488766204,
+      "routes_identical_to_greedy": false
+    },
+    {
+      "beta": 1.0,
+      "optimistic_mean_fleet_s": 1028.2544751859382,
+      "greedy_mean_fleet_s": 1033.3131214980826,
+      "saved_vs_greedy_s": 5.058646312144248,
+      "ci95_low_s": -8.567375739102047,
+      "ci95_high_s": 23.590971058221825,
+      "optimistic_last_rmse_mps": 1.4972119468026481,
+      "routes_identical_to_greedy": false
+    },
+    {
+      "beta": 2.0,
+      "optimistic_mean_fleet_s": 1050.640019773173,
+      "greedy_mean_fleet_s": 1033.3131214980826,
+      "saved_vs_greedy_s": -17.32689827509033,
+      "ci95_low_s": -40.229709377952084,
+      "ci95_high_s": 5.070747480047334,
+      "optimistic_last_rmse_mps": 1.1819115187750455,
+      "routes_identical_to_greedy": false
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "selected_checkpoint": {
+    "iteration": 3,
+    "checkpoint": "ckpt_0003.pt",
+    "complete_fields": 0,
+    "failures": 32,
+    "timeouts": 32,
+    "flights_with_loops": 32,
+    "mean_fleet_s": null,
+    "mean_flight_s": null
+  },
+  "selection_rule": "most complete validation fleets, then lowest mean validation fleet time",
+  "train_seeds": [
+    1000,
+    1011
+  ],
+  "validation_seeds": [
+    500,
+    501,
+    502,
+    503
+  ],
+  "iterations": 3,
+  "envs_per_iteration": 4,
+  "flights": 8,
+  "transitions": 5760,
+  "wall_seconds": 1.557255506515503,
+  "max_steps": 60,
+  "hyperparameters": {
+    "lr": 0.0003,
+    "lr_schedule": "linear to 0",
+    "epochs": 4,
+    "minibatch": 1024,
+    "clip": 0.2,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "entropy": "0.01 linear to 0",
+    "value_coef": 0.5,
+    "hidden": [
+      256,
+      256
+    ],
+    "torch_seed": 0
+  },
+  "settings": {
+    "cols": 17,
+    "rows": 11,
+    "spacing_m": 80.0,
+    "airspeed_mps": 12.0,
+    "lengthscale_m": 220.0,
+    "wind_sd_mps": 3.4,
+    "noise_sd_mps": 0.6,
+    "max_wind_fraction": 0.9,
+    "edge_samples": 5,
+    "beta": 1.0
+  },
+  "checkpoints": [
+    {
+      "iteration": 3,
+      "checkpoint": "ckpt_0003.pt",
+      "complete_fields": 0,
+      "failures": 32,
+      "timeouts": 32,
+      "flights_with_loops": 32,
+      "mean_fleet_s": null,
+      "mean_flight_s": null
+    }
+  ],
+  "versions": {
+    "python": "3.11.4",
+    "torch": "2.6.0+cpu",
+    "numpy": "2.3.5"
+  }
+}

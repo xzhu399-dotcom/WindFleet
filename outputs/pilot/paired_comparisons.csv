@@ -1,0 +1,3 @@
+baseline,contender,paired_fields,mean_seconds_saved_per_fleet,ci95_low_s,ci95_high_s
+independent,greedy,8,170.1955269509227,57.46453012197816,295.1876071619209
+greedy,optimistic,8,5.058646308584841,-8.567375742946169,23.59097105094368

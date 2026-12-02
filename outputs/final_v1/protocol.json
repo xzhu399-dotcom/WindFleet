@@ -1,0 +1,290 @@
+{
+  "label": "Held-out evaluation (fresh test fields 100-129)",
+  "settings": {
+    "cols": 17,
+    "rows": 11,
+    "spacing_m": 80.0,
+    "airspeed_mps": 12.0,
+    "lengthscale_m": 220.0,
+    "wind_sd_mps": 3.4,
+    "noise_sd_mps": 0.6,
+    "max_wind_fraction": 0.9,
+    "edge_samples": 5,
+    "beta": 0.5
+  },
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129
+  ],
+  "flights": 8,
+  "field_draw_attempts": {
+    "100": 2,
+    "101": 1,
+    "102": 1,
+    "103": 1,
+    "104": 1,
+    "105": 1,
+    "106": 1,
+    "107": 1,
+    "108": 2,
+    "109": 1,
+    "110": 1,
+    "111": 2,
+    "112": 1,
+    "113": 3,
+    "114": 2,
+    "115": 1,
+    "116": 1,
+    "117": 2,
+    "118": 1,
+    "119": 1,
+    "120": 3,
+    "121": 1,
+    "122": 1,
+    "123": 1,
+    "124": 1,
+    "125": 2,
+    "126": 2,
+    "127": 1,
+    "128": 1,
+    "129": 1
+  },
+  "replay_seed": 100,
+  "methods_run": [
+    "independent",
+    "greedy",
+    "optimistic",
+    "agnostic",
+    "ground",
+    "idw",
+    "ppo",
+    "oracle"
+  ],
+  "baseline_pending": [],
+  "graph_nodes": 187,
+  "directed_edges": 1012,
+  "stations": [
+    21,
+    29,
+    157,
+    165
+  ],
+  "start": 34,
+  "goal": 152,
+  "bootstrap": {
+    "unit": "wind field",
+    "paired": true,
+    "draws": 10000,
+    "rng_seed": 707,
+    "type": "percentile; paired-t interval also reported"
+  },
+  "failure_rule": "fleet totals use every field; a failed flight is charged flown time + true time-to-go + 100 s",
+  "versions": {
+    "python": "3.11.4",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "torch": "2.6.0+cpu"
+  },
+  "code_sha256": {
+    "windfleet/model.py": "e123a4613253fa06d3b5fe72d05999438527cfa773fde82038f51a0e970e85ee",
+    "windfleet/experiment.py": "f69e8f834b25323f49dbca1a481583624a75d62691fa4f2b33aaaf312f17771e",
+    "windfleet/ppo.py": "39c55e3f1737f75e0e178c50595466eb2687f6ac7a9ede491a0d339e6c5f6507",
+    "windfleet/display.py": "362ed48e478a61b1a31393b2fb376b62ffc87181e03fe07694adfa8468441b35",
+    "windfleet/replay_template.html": "cbaea21c8428318ae058e5dbb2fbba2a6b9491841e2f9ca98891fc7e815b5dfb",
+    "run_pilot.py": "9ec18ecb6ccc86d01470cb38259d74ffd9c8ff878d70a6c88e6e3aedb202704a",
+    "run_final.py": "7af3d0f869c3b5fa0b50499e5426968e78105d97858d07ebbd175614a3a68e6a",
+    "train_ppo.py": "ee185e2ccee8dcc70f204f4b901bf5e18022cd6edf4c94978db9518e874b7cbc",
+    "select_beta.py": "9baacd5098a79f47f3fb28e7da03257171a4828c56a47757a1450cd54bbcd56a"
+  },
+  "frozen_protocol": {
+    "protocol_version": 1,
+    "frozen_at": "2026-11-30T17:39:05",
+    "supersede_reason": "",
+    "label": "Held-out evaluation (fresh test fields 100-129)",
+    "settings": {
+      "cols": 17,
+      "rows": 11,
+      "spacing_m": 80.0,
+      "airspeed_mps": 12.0,
+      "lengthscale_m": 220.0,
+      "wind_sd_mps": 3.4,
+      "noise_sd_mps": 0.6,
+      "max_wind_fraction": 0.9,
+      "edge_samples": 5,
+      "beta": 0.5
+    },
+    "flights": 8,
+    "test_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129
+    ],
+    "replay_seed": 100,
+    "replay_rule": "first test seed, declared before evaluation",
+    "seed_ranges": {
+      "development": [
+        0,
+        7
+      ],
+      "test": [
+        100,
+        129
+      ],
+      "ppo_validation": [
+        500,
+        531
+      ],
+      "ppo_training": [
+        1000,
+        10599
+      ]
+    },
+    "beta_selection": {
+      "rule": "Rule: among BETAS, choose the lowest mean uncertainty-aware fleet time over development",
+      "grid": [
+        0.0,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "selected": 0.5,
+      "dev_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "methods": [
+      "independent",
+      "greedy",
+      "optimistic",
+      "agnostic",
+      "ground",
+      "idw",
+      "ppo",
+      "oracle"
+    ],
+    "primary_endpoint": "total realized fleet time over 8 flights, all test fields",
+    "comparisons": {
+      "primary": [
+        [
+          "independent",
+          "greedy"
+        ],
+        [
+          "greedy",
+          "optimistic"
+        ]
+      ],
+      "secondary": [
+        [
+          "ppo",
+          "greedy"
+        ],
+        [
+          "idw",
+          "greedy"
+        ],
+        [
+          "ground",
+          "greedy"
+        ],
+        [
+          "ppo",
+          "optimistic"
+        ]
+      ]
+    },
+    "interval": "paired 95% percentile bootstrap over fields (10,000 draws, rng 707); paired-t sensitivity",
+    "failure_rule": "a failed flight is charged flown time + true time-to-go + 100 s; completion reported; joint-completion conditional difference reported alongside",
+    "ppo": {
+      "checkpoint": "models/ppo/ppo_policy.pt",
+      "sha256": "164ae1a95dfa0db8b8f9c05d4d2fa25ac1bac877a79c98f1060da43f1e6bd8be",
+      "evaluation_action": "argmax over masked logits",
+      "selected": {
+        "iteration": 225,
+        "checkpoint": "ckpt_0225.pt",
+        "complete_fields": 32,
+        "failures": 0,
+        "timeouts": 0,
+        "flights_with_loops": 0,
+        "mean_fleet_s": 1132.3234749649987,
+        "mean_flight_s": 141.54043437062484
+      },
+      "budget": {
+        "iterations": 300,
+        "envs_per_iteration": 32,
+        "transitions": 1657550,
+        "wall_seconds": 232.7041618824005
+      }
+    },
+    "locked_sha256": {
+      "windfleet/model.py": "e123a4613253fa06d3b5fe72d05999438527cfa773fde82038f51a0e970e85ee",
+      "windfleet/experiment.py": "f69e8f834b25323f49dbca1a481583624a75d62691fa4f2b33aaaf312f17771e",
+      "windfleet/ppo.py": "39c55e3f1737f75e0e178c50595466eb2687f6ac7a9ede491a0d339e6c5f6507",
+      "run_final.py": "7af3d0f869c3b5fa0b50499e5426968e78105d97858d07ebbd175614a3a68e6a",
+      "run_pilot.py": "9ec18ecb6ccc86d01470cb38259d74ffd9c8ff878d70a6c88e6e3aedb202704a"
+    }
+  }
+}

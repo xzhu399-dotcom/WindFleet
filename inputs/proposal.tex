@@ -1,0 +1,74 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[style=ieee]{biblatex}
+\addbibresource{references_chen.bib}
+\addbibresource{references.bib}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Machine Learning for Optimal Trajectory Planning in Apriori Unknown Windy Environments\\
+}
+\author{\IEEEauthorblockN{Team \textit{[We Need More People]}: Arnold Chen, William Cooksey, Yihan Liu, Xingyu Zhu}
+\IEEEauthorblockA{School of Aerospace Engineering \& Institute for Robotics and Intelligent Machines, Georgia Institute of Technology\\
+\{achen609, wcooksey3, yliu3470, xzhu399\}@gatech.edu}}
+\maketitle
+
+
+\section{Problem and Motivation}
+
+As unmanned aerial vehicles (UAVs) become more widely used, efficient trajectory planning becomes increasingly important. Wind conditions can significantly affect UAV performance, as headwinds increase flight time and energy consumption, while tailwinds can improve efficiency \cite{wang_overview_2019}.
+
+However, measuring wind conditions across an entire flight area is difficult, especially with ground-based sensors that may not reflect conditions at flight altitude. One possible solution is to use UAVs to collect wind measurements during flight \cite{abichandani_wind_2020}. These measurements can then be shared to improve wind estimation and trajectory planning for future flights. While previous literature has explored machine learning for trajectory optimization \cite{lian_reinforcement_2026}, our project aims to combine learning-based wind field estimation with path planning to improve UAV flight efficiency.
+
+\section{Approach and Baseline}
+
+\subsection{Problem Formulation}
+We consider $N$ UAVs flying sequentially from $s_0$ to $s_g$ in a bounded 2D region $\mathcal{X}\subset\mathbb{R}^2$ with an unknown, steady wind field $\mathbf{w}(\mathbf{x})$. Each UAV maintains constant airspeed $V_a$. We represent the environment as a hexagonal graph $\mathcal{G}=(\mathcal{V},\mathcal{E})$. For an edge $e=(i,j)$ of length $L_e$ and direction $\mathbf{d}_e$, ground speed is
+\begin{equation}
+v_g(\mathbf{w},\mathbf{d}_e)=\mathbf{w}^\top\mathbf{d}_e+\sqrt{V_a^2-\|\mathbf{w}-(\mathbf{w}^\top\mathbf{d}_e)\mathbf{d}_e\|^2},
+\end{equation}
+where the edge is infeasible if the crosswind exceeds $V_a$ or $v_g\le 0$. The travel time along an edge is
+\begin{equation}
+c_e(\mathbf{w})=\int_0^{L_e}\frac{1}{v_g(\mathbf{w}(\mathbf{x}_e(\ell)),\mathbf{d}_e)}\,d\ell,
+\end{equation}
+which we approximate numerically. The goal is to find the minimum-time path $\pi_k^\star=\arg\min_{\pi}\sum_{e\in\pi}c_e(\mathbf{w})$ for each UAV.
+
+\subsection{Learning-Based Wind Field Estimation}
+Each UAV collects noisy wind measurements $\mathbf{y}=\mathbf{w}(\mathbf{x})+\boldsymbol{\epsilon}$, where $\boldsymbol{\epsilon}\sim\mathcal{N}(0,\sigma_n^2 I)$, using onboard sensors or airspeed and GPS measurements \cite{abichandani_wind_2020}. Measurements from previous flights are combined into a dataset $\mathcal{D}_k$. We use Gaussian Process (GP) regression with a squared-exponential kernel to estimate both wind components. The GP provides a predicted wind field $\boldsymbol{\mu}_k(\mathbf{x})$ and uncertainty $\boldsymbol{\sigma}_k(\mathbf{x})$. This allows future UAVs to plan using updated wind estimates while considering uncertainty in unexplored regions.
+
+\subsection{Planning on the Learned Wind Field}
+We use dynamic programming to find minimum-time paths based on estimated edge costs $\hat c_e^{(k)}=c_e(\boldsymbol{\mu}_k)$, updating the wind model after each flight. We compare three strategies:
+
+\begin{enumerate}
+\item \textbf{Independent:} Each UAV plans without sharing wind measurements.
+\item \textbf{Greedy sharing:} UAVs use shared measurements to find the fastest estimated route.
+\item \textbf{Uncertainty-aware sharing:} UAVs use an optimistic cost $\hat c_e^{(k)}-\beta\bar{\sigma}_{k,e}$ to explore potentially better routes, where $\beta\ge 0$ balances exploration and exploitation.
+\end{enumerate}
+
+We aim to determine whether information sharing and exploration can reduce the fleet's total flight time.
+
+\subsection{Baselines}
+We compare against five baselines: \textbf{wind-agnostic shortest path}, which ignores wind; \textbf{ground-sensor planning}, using sparse wind measurements; \textbf{non-GP interpolation}, using inverse-distance weighting;
+\textbf{model-free RL}, such as PPO \cite{lian_reinforcement_2026}; and \textbf{oracle planning}, which uses the true wind field as an ideal reference.
+
+
+\section{Evaluation plan}
+
+For the evaluation we will utilize a 2D simulation environment using a synthetic wind field generated via spatially correlated Gaussian random fields. Performance will be quantified by primary metrics: excess flight time, per-flight travel time, and wind-field root-mean-square error (RMSE). We consider our approach successful if our GP-based planners achieve a statistically significant reduction in our metrics.
+
+
+\section{Feasibility and Plan}
+We plan to complete the simulation and baseline planners by early November, GP-based wind estimation by mid-November, and evaluation before December 7. All members will work together throughout the project, with Arnold focusing on simulation, William on wind estimation, Yihan on baseline methods, and Xingyu on path planning and optimization. We will use synthetic data and Python tools to keep the project manageable. If uncertainty-aware planning proves difficult, we will focus on GP-based greedy planning.
+
+
+\printbibliography
+
+\end{document}
